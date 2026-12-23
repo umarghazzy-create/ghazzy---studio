@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#100b20">
-<title>Ghazzy Studio</title>
+<title>Ghazzy Studio - App Cloner</title>
 
 <style>
 * {
@@ -15,14 +15,14 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f4f2fa;
-  color: #171326;
+  background: #100b20;
+  color: white;
 }
 
 header {
-  background: #100b20;
-  color: white;
   padding: 22px 18px;
+  background: #190f2d;
+  border-bottom: 1px solid #35234f;
 }
 
 .logo {
@@ -35,17 +35,18 @@ header {
 }
 
 header small {
-  color: #c4b5fd;
+  color: #b9a8d5;
+  font-size: 12px;
 }
 
 .container {
-  padding: 20px 15px;
   max-width: 700px;
   margin: auto;
+  padding: 20px 15px;
 }
 
 .welcome {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .welcome h2 {
@@ -54,26 +55,25 @@ header small {
 }
 
 .welcome p {
-  color: #777;
+  color: #a99bbd;
   font-size: 13px;
 }
 
 .stats {
   background: linear-gradient(120deg,#7c3aed,#4c1d95);
-  color: white;
   border-radius: 16px;
-  padding: 23px;
+  padding: 22px;
+  margin-bottom: 25px;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 25px;
 }
 
-.stat h1 {
+.stats h1 {
   font-size: 30px;
   margin-top: 8px;
 }
 
-.stat p {
+.stats p {
   font-size: 12px;
   color: #e9d5ff;
 }
@@ -86,7 +86,7 @@ header small {
 }
 
 .add-btn {
-  background: #6d28d9;
+  background: #9333ea;
   color: white;
   border: none;
   padding: 11px 15px;
@@ -94,84 +94,156 @@ header small {
   font-weight: bold;
 }
 
-.account {
-  background: white;
+.app-card {
+  background: #211536;
+  border: 1px solid #382650;
+  border-radius: 14px;
   padding: 16px;
-  border-radius: 13px;
   margin-bottom: 12px;
 }
 
-.account-top {
+.app-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
 }
 
-.number {
-  width: 38px;
-  height: 38px;
-  background: #ede9fe;
-  color: #6d28d9;
+.app-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #382052;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  font-size: 24px;
+}
+
+.app-details {
+  flex: 1;
+}
+
+.app-details h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.app-details p {
+  color: #b9a8d5;
+  font-size: 11px;
+}
+
+.app-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.app-actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
   font-weight: bold;
 }
 
-.info {
-  flex: 1;
-  min-width: 0;
-}
-
-.info h4 {
-  font-size: 14px;
-}
-
-.info p {
-  font-size: 11px;
-  color: #888;
-  margin-top: 5px;
-  overflow-wrap: anywhere;
-}
-
-.open-btn {
-  background: #6d28d9;
+.clone-btn {
+  background: #9333ea;
   color: white;
-  border: none;
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 11px;
 }
 
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.actions button {
-  background: #f1edfa;
-  color: #6d28d9;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 7px;
+.delete-btn {
+  background: #382650;
+  color: #e9d5ff;
 }
 
 .empty {
-  text-align: center;
-  color: #888;
-  padding: 35px 10px;
-  background: white;
+  background: #211536;
   border-radius: 13px;
+  padding: 30px 15px;
+  text-align: center;
+  color: #b9a8d5;
+  font-size: 13px;
 }
-  <style>
+
+  </style>
+  </head>
+
+<body>
+
+<header>
+  <div class="logo">GHAZZY <span>STUDIO</span></div>
+  <small>APP CLONER MANAGER</small>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>App Dashboard</h2>
+    <p>Kelola aplikasi dan ruang kloninganmu.</p>
+  </section>
+
+  <section class="stats">
+    <div>
+      <p>Total Aplikasi</p>
+      <h1 id="totalApps">0</h1>
+    </div>
+
+    <div>
+      <p>Status</p>
+      <h1>Ready</h1>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h3>Aplikasi Saya</h3>
+      <button class="add-btn" onclick="openModal()">
+        + Tambah
+      </button>
+    </div>
+
+    <div id="appList"></div>
+  </section>
+
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3>Tambah Aplikasi</h3>
+
+    <label>Nama Aplikasi</label>
+    <input id="appName" placeholder="Contoh: TikTok">
+
+    <label>Nama Kloningan</label>
+    <input id="cloneName" placeholder="Contoh: TikTok Akun 2">
+
+    <label>Ikon Aplikasi</label>
+    <select id="appIcon">
+      <option value="📱">📱 Umum</option>
+      <option value="🎵">🎵 TikTok</option>
+      <option value="💬">💬 WhatsApp</option>
+      <option value="📸">📸 Instagram</option>
+      <option value="🌐">🌐 Google Flow</option>
+      <option value="📘">📘 Facebook</option>
+    </select>
+
+    <div class="modal-actions">
+      <button onclick="closeModal()">Batal</button>
+      <button onclick="saveApp()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  GHAZZY STUDIO © 2026
+</footer>
+<style>
 .modal {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.55);
+  background: rgba(0,0,0,.7);
   align-items: center;
   justify-content: center;
   padding: 18px;
@@ -179,7 +251,8 @@ header small {
 }
 
 .modal-box {
-  background: white;
+  background: #211536;
+  border: 1px solid #493265;
   width: 100%;
   max-width: 400px;
   padding: 22px;
@@ -193,24 +266,27 @@ header small {
 .modal-box label {
   display: block;
   font-size: 13px;
-  margin: 12px 0 6px;
+  margin: 13px 0 7px;
 }
 
-.modal-box input {
+.modal-box input,
+.modal-box select {
   width: 100%;
   padding: 12px;
-  border: 1px solid #ddd;
+  border: 1px solid #493265;
   border-radius: 8px;
+  background: #100b20;
+  color: white;
   font-size: 14px;
 }
 
-.modal-buttons {
+.modal-actions {
   display: flex;
   gap: 10px;
   margin-top: 20px;
 }
 
-.modal-buttons button {
+.modal-actions button {
   flex: 1;
   padding: 12px;
   border: none;
@@ -218,195 +294,34 @@ header small {
   font-weight: bold;
 }
 
-.save-btn {
-  background: #6d28d9;
+.modal-actions button:last-child {
+  background: #9333ea;
   color: white;
 }
 
-.cancel-btn {
-  background: #eee;
-  color: #333;
+.modal-actions button:first-child {
+  background: #382650;
+  color: white;
 }
 
 footer {
   text-align: center;
-  color: #999;
+  color: #8e7ca6;
   font-size: 11px;
   padding: 25px 10px;
 }
 </style>
-</head>
 
-<body>
-
-<header>
-  <div class="logo">GHAZZY <span>STUDIO</span></div>
-  <small>Multi Account Manager</small>
-</header>
-
-<main class="container">
-  <section class="welcome">
-    <h2>Dashboard</h2>
-    <p>Kelola akun Google Flow dalam satu tempat.</p>
-  </section>
-
-  <section class="stats">
-    <div class="stat">
-      <p>Total Akun</p>
-      <h1 id="total">0/10</h1>
-    </div>
-    <div class="stat">
-      <p>Status</p>
-      <h1>Ready</h1>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-title">
-      <h3>Akun Saya</h3>
-      <button class="add-btn" onclick="openModal()">+ Tambah</button>
-    </div>
-
-    <div id="accountList"></div>
-  </section>
-</main>
-
-<footer>
-  GHAZZY STUDIO · Multi Account Manager
-</footer>
-
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <h3 id="modalTitle">Tambah Akun</h3>
-
-    <label>Nama Akun</label>
-    <input id="accountName" placeholder="Contoh: Akun Utama">
-
-    <label>Email Gmail</label>
-    <input id="accountEmail" type="email" placeholder="nama@gmail.com">
-
-    <div class="modal-buttons">
-      <button class="cancel-btn" onclick="closeModal()">Batal</button>
-      <button class="save-btn" onclick="saveAccount()">Simpan</button>
-    </div>
-  </div>
-</div>
 <script>
-let accounts = JSON.parse(localStorage.getItem("ghazzyAccounts") || "[]");
-let editIndex = -1;
+let apps = JSON.parse(
+  localStorage.getItem("ghazzyClonerApps") || "[]"
+);
 
-const FLOW_URL = "https://labs.google/fx/tools/flow";
-
-function saveToStorage() {
-  localStorage.setItem("ghazzyAccounts", JSON.stringify(accounts));
+function saveStorage() {
+  localStorage.setItem(
+    "ghazzyClonerApps",
+    JSON.stringify(apps)
+  );
 }
 
-function escapeHTML(text) {
-  return String(text).replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
-  });
-}
-
-function renderAccounts() {
-  const list = document.getElementById("accountList");
-  document.getElementById("total").textContent = accounts.length + "/10";
-
-  if (accounts.length === 0) {
-    list.innerHTML = '<div class="empty">Belum ada akun.<br>Tekan + Tambah untuk memulai.</div>';
-    return;
-  }
-
-  list.innerHTML = accounts.map((account, index) => `
-    <div class="account">
-      <div class="account-top">
-        <div class="number">${index + 1}</div>
-        <div class="info">
-          <h4>${escapeHTML(account.name)}</h4>
-          <p>${escapeHTML(account.email)}</p>
-        </div>
-        <button class="open-btn" onclick="openFlow()">Buka Flow</button>
-      </div>
-
-      <div class="actions">
-        <button onclick="editAccount(${index})">Edit</button>
-        <button onclick="deleteAccount(${index})">Hapus</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-function openModal() {
-  if (accounts.length >= 10) {
-    alert("Maksimal 10 akun.");
-    return;
-  }
-
-  editIndex = -1;
-  document.getElementById("modalTitle").textContent = "Tambah Akun";
-  document.getElementById("accountName").value = "";
-  document.getElementById("accountEmail").value = "";
-  document.getElementById("modal").style.display = "flex";
-}
-
-function closeModal() {
-  document.getElementById("modal").style.display = "none";
-}
-
-function saveAccount() {
-  const name = document.getElementById("accountName").value.trim();
-  const email = document.getElementById("accountEmail").value.trim();
-
-  if (!name || !email) {
-    alert("Nama akun dan email harus diisi.");
-    return;
-  }
-
-  const account = { name, email };
-
-  if (editIndex === -1) {
-    if (accounts.length >= 10) {
-      alert("Maksimal 10 akun.");
-      return;
-    }
-    accounts.push(account);
-  } else {
-    accounts[editIndex] = account;
-  }
-
-  saveToStorage();
-  renderAccounts();
-  closeModal();
-}
-
-function editAccount(index) {
-  editIndex = index;
-
-  document.getElementById("modalTitle").textContent = "Edit Akun";
-  document.getElementById("accountName").value = accounts[index].name;
-  document.getElementById("accountEmail").value = accounts[index].email;
-  document.getElementById("modal").style.display = "flex";
-}
-
-function deleteAccount(index) {
-  if (confirm("Yakin ingin menghapus akun ini dari daftar?")) {
-    accounts.splice(index, 1);
-    saveToStorage();
-    renderAccounts();
-  }
-}
-
-function openFlow() {
-  window.open(FLOW_URL, "_blank");
-}
-
-renderAccounts();
-</script>
-
-</body>
-</html>
+function renderApps  
